@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Ucapan Ulang Tahun</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #800000; /* maroon */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .popup {
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid white;
+      border-radius: 15px;
+      padding: 40px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+      animation: fadeIn 1.5s ease-in-out;
+      z-index: 10;
+    }
+
+    .popup h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .popup p {
+      font-size: 1.2em;
+      margin-top: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .btn-close {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: white;
+      color: #800000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-close:hover {
+      background: #f0f0f0;
+    }
+
+    /* Balon */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      background: #ffcccc;
+      border-radius: 50% 50% 50% 50%;
+      animation: floatUp 10s linear infinite;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 20px;
+      background: white;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: white;
+      animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(0) rotate(0deg); opacity: 1; }
+      to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="popup" id="popup">
+    <h1>🎉 Selamat Ulang Tahun 🎂</h1>
+    <p>Semoga harimu penuh kebahagiaan dan keberkahan ✨</p>
+    <button class="btn-close" onclick="closePopup()">Tutup</button>
+  </div>
+
+  <!-- Musik Happy Birthday -->
+  <audio id="birthdaySong" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Browser kamu tidak mendukung audio.
+  </audio>
+
+  <script>
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+      document.getElementById("birthdaySong").pause();
+    }
+
+    // Buat balon
+    for (let i = 0; i < 6; i++) {
+      let balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.left = Math.random() * window.innerWidth + "px";
+      balloon.style.background = `hsl(${Math.random()*360},70%,70%)`;
+      balloon.style.animationDuration = (6 + Math.random()*5) + "s";
+      document.body.appendChild(balloon);
+    }
+
+    // Buat confetti
+    for (let i = 0; i < 50; i++) {
+      let confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.backgroundColor = `hsl(${Math.random()*360},80%,60%)`;
+      confetti.style.animationDuration = (2 + Math.random()*3) + "s";
+      confetti.style.animationDelay = Math.random() * 2 + "s";
+      document.body.appendChild(confetti);
+    }
+  </script>
+
+</body>
+</html>

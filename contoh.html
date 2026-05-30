@@ -1,0 +1,296 @@
+<body>
+    <h2>Sisa Saldo: Rp. <span id="saldo">500,000</span></h2>
+    <div id="containerBarang"></div>
+
+<script>
+let saldo = 500000;
+
+function beli(harga) {
+    if (saldo >= harga) {
+        saldo -= harga;
+        document.getElementById("saldo").innerHTML = saldo.toLocaleString("id-ID");
+        alert("Transaksi berhasil dilakukan");
+    } else {
+        alert("Maaf, saldo anda tidak mencukupi");
+    }
+}
+
+const products = [
+    { img: "classic burger bun.jpg",
+      name: "burger", 
+      desc: "classic burger bun", 
+      price: 20000
+     },
+
+    { img: "pizza tuna.jpg", 
+      name: "pizza", 
+      desc: "pizza tuna", 
+      price: 175000
+     },
+
+    { img: "blueberry cheesecake.jpg", 
+      name: "cheese cake", 
+      desc: "bluberry cheese cake", 
+      price: 45000
+     },
+
+    { img: "donut.jpg", 
+      name: "donut", 
+      desc: "classic donut", 
+      price: 16000
+     },
+
+    { img: "honey-glazed chicken wings.jpg",
+      name: "chicken wings",
+      desc: "ayam yang crispy", 
+      price: 86000 
+     },
+
+    { img: "japanese strawberry shortcake -.jpg", 
+      name: "strawberry cake", 
+      desc: "cake strawberry", 
+      price: 25000 
+     },
+
+    { img: "mochi strawberry.jpg", 
+      name: "mochi daifuku", 
+      desc: "mochi kenyal dan segar", 
+      price: 10000 
+     },
+
+    { img: "matcha latte.jpg", 
+      name: "matcha latte", 
+      desc: "matcha latte", 
+      price: 32000 
+    },
+];
+
+let produk = products.map((item) => {
+    return `
+    <div class="box">
+        <img src="${item.img}" alt="${item.name}">
+        <div class="card-body">
+            <h1>${item.name}</h1>
+            <h2>${item.desc}</h2>
+            <h2 style="color:pink;">Rp. ${item.price.toLocaleString("id-ID")}</h2>
+            <button class="btn-grad" onclick="beli(${item.price})">Beli</button>
+        </div>
+    </div>
+    `;
+});
+
+document.getElementById("containerBarang").innerHTML = produk.join("");
+</script>
+</body>
+
+
+
+
+
+
+
+
+
+
+<body>
+    <h2>Sisa Saldo: Rp. <span id="saldo">500,000</span></h2>
+    <div id="containerBarang"></div>
+
+    <h2>🛒 Keranjang Belanja</h2>
+    <ul id="keranjang"></ul>
+    <h3>Total: Rp. <span id="total">0</span></h3>
+    <button onclick="checkout()" class="btn-grad">Checkout</button>
+
+<script>
+let saldo = 500000;
+let keranjang = []; // array untuk menyimpan barang
+let total = 0;
+
+function tambahKeKeranjang(item) {
+    keranjang.push(item);
+    total += item.price;
+    updateKeranjang();
+}
+
+function updateKeranjang() {
+    let list = keranjang.map(p => `<li>${p.name} - Rp. ${p.price.toLocaleString("id-ID")}</li>`).join("");
+    document.getElementById("keranjang").innerHTML = list;
+    document.getElementById("total").innerHTML = total.toLocaleString("id-ID");
+}
+
+function checkout() {
+    if (saldo >= total) {
+        saldo -= total;
+        document.getElementById("saldo").innerHTML = saldo.toLocaleString("id-ID");
+        alert("Transaksi berhasil dilakukan");
+        keranjang = [];
+        total = 0;
+        updateKeranjang();
+    } else {
+        alert("Maaf, saldo anda tidak mencukupi");
+    }
+}
+
+const products = [
+    { img: "classic burger bun.jpg", name: "burger", desc: "classic burger bun", price: 20000 },
+    { img: "pizza tuna.jpg", name: "pizza", desc: "pizza tuna", price: 175000 },
+    { img: "blueberry cheesecake.jpg", name: "cheese cake", desc: "bluberry cheese cake", price: 45000 },
+    { img: "donut.jpg", name: "donut", desc: "classic donut", price: 16000 },
+    { img: "honey-glazed chicken wings.jpg", name: "chicken wings", desc: "ayam yang crispy", price: 86000 },
+    { img: "japanese strawberry shortcake -.jpg", name: "strawberry cake", desc: "cake strawberry", price: 25000 },
+    { img: "mochi strawberry.jpg", name: "mochi daifuku", desc: "mochi kenyal dan segar", price: 10000 },
+    { img: "matcha latte.jpg", name: "matcha latte", desc: "matcha latte", price: 32000 },
+];
+
+let produk = products.map((item) => {
+    return `
+    <div class="box">
+        <img src="${item.img}" alt="${item.name}">
+        <div class="card-body">
+            <h1>${item.name}</h1>
+            <h2>${item.desc}</h2>
+            <h2 style="color:pink;">Rp. ${item.price.toLocaleString("id-ID")}</h2>
+            <button class="btn-grad" onclick='tambahKeKeranjang(${JSON.stringify(item)})'>Tambah ke Keranjang</button>
+        </div>
+    </div>
+    `;
+});
+
+document.getElementById("containerBarang").innerHTML = produk.join("");
+</script>
+</body>
+
+
+
+
+
+
+
+
+function beli (harga) {
+        if ((saldo) => harga) {
+            saldo -= harga;
+            document.getElementById("saldo").innerHTML = saldo.toLocaleString();
+
+            alert("transaksi berhasil");
+        } else {
+            alert("maaf, saldo anda tidak mencukupi");
+        } 
+      }
+
+
+
+
+
+
+        <button class="btn-grad" onclick="beli(${item.price})">Beli</button>
+
+
+
+
+
+
+
+
+
+
+        let produk = products.map((item) => {
+        return `
+        <div class = "box">
+        <img src="${item.img}">
+        <div class = "card-body">
+            <h1>${item.name}</h1>
+            <p>${item.desc}</p>
+            <h2 style="color : pink;">Rp. ${item.price.toLocaleString("id-ID")}</h2>
+            <button class="btn-grad" onclick="beli(${item.price})">Beli</button>
+          </div>
+          </div>
+          `;
+    });
+    document.write(produk.join(""));
+
+
+
+
+
+
+
+
+
+
+
+    <body>
+    <h2>Sisa Saldo: Rp. <span id="saldo">500,000</span></h2>
+    <div id="containerBarang"></div>
+
+    <h2>🛒 Keranjang Belanja</h2>
+    <ul id="keranjang"></ul>
+    <h3>Total: Rp. <span id="total">0</span></h3>
+    <button onclick="checkout()" class="btn-grad">Checkout</button>
+
+<script>
+let saldo = 500000;
+let keranjang = [];
+let total = 0;
+
+function tambahKeKeranjang(item) {
+    // cek apakah barang sudah ada di keranjang
+    let existing = keranjang.find(p => p.name === item.name);
+    if (existing) {
+        existing.quantity += 1; // tambah jumlah
+    } else {
+        keranjang.push({...item, quantity: 1}); // barang baru dengan quantity 1
+    }
+    total += item.price;
+    updateKeranjang();
+}
+
+function updateKeranjang() {
+    let list = keranjang.map(p => 
+        `<li>${p.name} (x${p.quantity}) - Rp. ${(p.price * p.quantity).toLocaleString("id-ID")}</li>`
+    ).join("");
+    document.getElementById("keranjang").innerHTML = list;
+    document.getElementById("total").innerHTML = total.toLocaleString("id-ID");
+}
+
+function checkout() {
+    if (saldo >= total) {
+        saldo -= total;
+        document.getElementById("saldo").innerHTML = saldo.toLocaleString("id-ID");
+        alert("Transaksi berhasil dilakukan");
+        keranjang = [];
+        total = 0;
+        updateKeranjang();
+    } else {
+        alert("Maaf, saldo anda tidak mencukupi");
+    }
+}
+
+const products = [
+    { img: "classic burger bun.jpg", name: "burger", desc: "classic burger bun", price: 20000 },
+    { img: "pizza tuna.jpg", name: "pizza", desc: "pizza tuna", price: 175000 },
+    { img: "blueberry cheesecake.jpg", name: "cheese cake", desc: "bluberry cheese cake", price: 45000 },
+    { img: "donut.jpg", name: "donut", desc: "classic donut", price: 16000 },
+    { img: "honey-glazed chicken wings.jpg", name: "chicken wings", desc: "ayam yang crispy", price: 86000 },
+    { img: "japanese strawberry shortcake -.jpg", name: "strawberry cake", desc: "cake strawberry", price: 25000 },
+    { img: "mochi strawberry.jpg", name: "mochi daifuku", desc: "mochi kenyal dan segar", price: 10000 },
+    { img: "matcha latte.jpg", name: "matcha latte", desc: "matcha latte", price: 32000 },
+];
+
+let produk = products.map((item) => {
+    return `
+    <div class="box">
+        <img src="${item.img}" alt="${item.name}">
+        <div class="card-body">
+            <h1>${item.name}</h1>
+            <h2>${item.desc}</h2>
+            <h2 style="color:pink;">Rp. ${item.price.toLocaleString("id-ID")}</h2>
+            <button class="btn-grad" onclick='tambahKeKeranjang(${JSON.stringify(item)})'>Beli</button>
+        </div>
+    </div>
+    `;
+});
+
+document.getElementById("containerBarang").innerHTML = produk.join("");
+</script>
+</body>
